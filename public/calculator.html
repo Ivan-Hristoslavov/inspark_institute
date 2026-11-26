@@ -5,21 +5,21 @@
 </style></head>
 <body><main class="wrap"><div class="brand">INSPARK INSTITUTE · FACE CODE™</div><h1>Investment Recovery Calculator</h1>
 <p>Estimate how many additional treatments you would need to recover your FACE CODE™ investment, using your own treatment price and estimated operating cost.</p>
-<section class="panel"><div>FACE CODE™ programme investment</div><div class="amount">£2,000</div><div class="muted">Fixed promotional investment</div></section>
+<section class="panel"><div>FACE CODE™ programme investment</div><div class="amount">£2,200</div><div class="muted">Fixed promotional investment</div></section>
 <section class="panel" aria-label="Adjust your treatment figures">
 <div class="control"><div class="head"><label for="price">Price per treatment</label><div class="amountEntry"><span>£</span><input id="priceNumber" type="number" min="1" max="1000" step="1" value="150" inputmode="decimal" aria-label="Enter treatment price"></div></div><input id="price" type="range" min="50" max="300" step="1" value="150" aria-label="Adjust treatment price"><div class="limits"><span>£50</span><span>£300</span></div></div>
 <div class="control"><div class="head"><label for="cost">Estimated operating cost per treatment</label><div class="amountEntry"><span>£</span><input id="costNumber" type="number" min="0" max="1000" step="0.01" value="37.17" inputmode="decimal" aria-label="Enter operating cost"></div></div><input id="cost" type="range" min="0" max="200" step="0.01" value="37.17" aria-label="Adjust operating cost"><div class="limits"><span>£0</span><span>£200</span></div></div>
 <p class="small">Operating cost in the £37.17 example includes allocated therapist pay and holiday allowance, treatment-room rent, professional products and disposables. Your costs may also include utilities, booking or card-processing fees and other overheads.</p><button class="reset" type="button" id="reset">Reset to £150 / £37.17 example</button></section>
 <section class="panel"><div class="metrics" aria-live="polite"><div class="metric"><span>Estimated amount per treatment available to recover investment, before tax</span><strong id="profit">£112.83</strong></div><div class="metric"><span>Estimated margin</span><strong id="margin">75.22%</strong></div></div></section>
 <section class="panel"><h2 class="heading">Three ways to recover your investment</h2><p class="small">The examples below update instantly as you adjust your treatment price and cost.</p><div class="options" aria-live="polite">
-<div class="option"><div class="label">OPTION 1</div><div class="count" id="clients3">6 clients</div><div class="detail">3 treatments each</div><div class="total" id="total3">18 treatments total</div></div>
-<div class="option"><div class="label">OPTION 2</div><div class="count" id="clients6">3 clients</div><div class="detail">6 treatments each</div><div class="total" id="total6">18 treatments total</div></div>
-<div class="option"><div class="label">OPTION 3</div><div class="count" id="clients1">18 clients</div><div class="detail">1 treatment each</div><div class="total" id="total1">18 treatments total</div></div>
+<div class="option"><div class="label">OPTION 1</div><div class="count" id="clients3">7 clients</div><div class="detail">3 treatments each</div><div class="total" id="total3">21 treatments total</div></div>
+<div class="option"><div class="label">OPTION 2</div><div class="count" id="clients6">4 clients</div><div class="detail">6 treatments each</div><div class="total" id="total6">24 treatments total</div></div>
+<div class="option"><div class="label">OPTION 3</div><div class="count" id="clients1">20 clients</div><div class="detail">1 treatment each</div><div class="total" id="total1">20 treatments total</div></div>
 </div><p class="small">Each option rounds up to whole clients, so the total treatments may exceed the minimum needed. Assumes additional treatments at the entered price, with no package discounts.</p></section>
 <p class="small">Illustrative planning only. Results are not guaranteed earnings or take-home pay. Allow for VAT, taxes, any excluded overheads and the capacity to deliver additional bookings.</p></main>
 <script>
 (function(){'use strict';
-const $=id=>document.getElementById(id);const investment=2000;
+const $=id=>document.getElementById(id);const investment=2200;
 const fmt=n=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(n);
 function recalc(){let p=parseFloat($('priceNumber').value),c=parseFloat($('costNumber').value);if(!Number.isFinite(p)||p<=0||!Number.isFinite(c)||c<0){$('profit').textContent='—';$('margin').textContent='—';for(const s of [3,6,1]){$('clients'+s).textContent='—';$('total'+s).textContent='Enter valid values';}return;}
 let net=p-c;$('profit').textContent=fmt(net);$('profit').classList.toggle('danger',net<=0);$('margin').textContent=(100*net/p).toFixed(2)+'%';let needed=net>0?Math.ceil((investment-0.000000001)/net):null;
